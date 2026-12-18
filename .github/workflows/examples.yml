@@ -34,3 +34,25 @@ jobs:
         run: |
           python -m pip install langchain-openai llama-index-llms-openai-like litellm
           python scripts/test-python.py
+
+  openclaw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate the JSON profile and install the local provider in clean OpenClaw homes
+        run: |
+          npm install --global openclaw@2026.12.14 --no-audit --no-fund
+          export HOME="$(mktemp -d)"
+          mkdir -p "$HOME/.openclaw"
+          cp examples/openclaw/openclaw.json "$HOME/.openclaw/openclaw.json"
+          FREEAI_API_KEY=example-only openclaw config validate
+          export HOME="$(mktemp -d)"
+          openclaw plugins install ./examples/openclaw/provider-plugin
+          openclaw plugins info freeai
+          openclaw config validate
