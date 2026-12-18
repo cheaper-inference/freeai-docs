@@ -34,7 +34,7 @@ On a discovery-capable release, OpenCode uses the key to discover models at `GET
 
 ## Check the connection
 
-Run `opencode models --standalone` from the project directory and look for `freeai/auto/coding:free`. If you also see `freeai/auto/chat:free` with only the template above, discovery is working.
+Run `opencode models --standalone` from the project directory and look for `freeai/auto/coding:free`. If you also see `freeai/auto/chat:free` with only the template above, discovery is working. The first list can appear before discovery finishes. If you only see Auto Coding, wait a moment and repeat the command. If other models still do not appear, check the [authenticated model list](api.md#discover-models) and your OpenCode version.
 
 In a new session, open `/models` and select **FreeAI Auto Coding**. To test from the command line with the example config, run this from a checkout of this documentation repository.
 

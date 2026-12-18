@@ -26,11 +26,20 @@ try {
   await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
   provider.settings.baseURL = 'http://127.0.0.1:' + server.address().port + '/api/v1'
   await writeFile(join(home, 'opencode.json'), JSON.stringify(config))
-  const { stdout } = await promisify(execFile)('opencode', ['models', '--standalone'], {
-    cwd: home, timeout: 90000, maxBuffer: 4 * 1024 * 1024,
-    env: { PATH: process.env.PATH, HOME: home, NO_COLOR: '1', FREEAI_API_KEY: token }
-  })
-  assert.match(stdout, /freeai\/auto\/coding:free/)
+  // A cold CLI can print its static list while gateway discovery is still running.
+  // Check the same profile again, without changing the key or its model configuration.
+  let stdout = ''
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const result = await promisify(execFile)('opencode', ['models', '--standalone'], {
+      cwd: home, timeout: 90000, maxBuffer: 4 * 1024 * 1024,
+      env: { PATH: process.env.PATH, HOME: home, NO_COLOR: '1', FREEAI_API_KEY: token }
+    })
+    stdout = result.stdout
+    assert.match(stdout, /freeai\/auto\/coding:free/)
+    if (stdout.includes('freeai/auto/chat:free') || attempt === 3) break
+    console.log('Only the configured model is visible so far. Checking discovery again.')
+    await new Promise(resolve => setTimeout(resolve, 1000))
+  }
   assert.ok(discovered, 'OpenCode must request the model list using the provider key')
   assert.match(stdout, /freeai\/auto\/chat:free/)
   console.log('FreeAI static and discovered models are selectable in OpenCode')
