@@ -13,6 +13,7 @@ assert.equal(provider.settings.baseURL, 'https://www.freeai.com/api/v1')
 const token = randomUUID()
 let discovered = false
 const server = createServer((req, res) => {
+  console.log(req.method, req.url, "matched test key", req.headers.authorization === "Bearer " + token)
   if (req.method !== 'GET' || req.url !== '/api/v1/models') return res.writeHead(404).end()
   if (req.headers.authorization !== 'Bearer ' + token) return res.writeHead(401).end()
   discovered = true

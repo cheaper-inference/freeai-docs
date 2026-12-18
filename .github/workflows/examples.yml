@@ -22,7 +22,7 @@ jobs:
         run: node --test scripts/*.test.mjs examples/openclaw/*.test.mjs
       - name: Exercise OpenCode discovery against a local model list
         run: |
-          npm install --global @opencode/cli@2.2.5
+          npm install --global @opencode/cli@2.6.4
           node scripts/test-opencode.mjs
       - name: Check the Vercel AI SDK request
         if: success() || failure()
