@@ -1,0 +1,47 @@
+{
+  "id": "freeai",
+  "name": "FreeAI",
+  "description": "Use FreeAI for coding and discover free models.",
+  "categories": ["models"],
+  "providers": ["freeai"],
+  "providerNames": { "freeai": "FreeAI" },
+  "modelCatalog": {
+    "discovery": { "freeai": "refreshable" },
+    "providers": {
+      "freeai": {
+        "baseUrl": "https://www.freeai.com/api/v1",
+        "api": "openai-completions",
+        "defaultModel": "auto/coding:free",
+        "models": [
+          {
+            "id": "auto/coding:free",
+            "name": "FreeAI Auto Coding",
+            "input": ["text"],
+            "reasoning": false,
+            "contextWindow": 128000,
+            "maxTokens": 4096,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          }
+        ]
+      }
+    }
+  },
+  "setup": {
+    "providers": [{ "id": "freeai", "envVars": ["FREEAI_API_KEY"] }]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "freeai",
+      "method": "api-key",
+      "choiceId": "freeai-api-key",
+      "choiceLabel": "FreeAI API key",
+      "groupId": "freeai",
+      "groupLabel": "FreeAI",
+      "optionKey": "freeaiApiKey",
+      "cliFlag": "--freeai-api-key",
+      "cliOption": "--freeai-api-key <key>",
+      "cliDescription": "FreeAI API key"
+    }
+  ],
+  "configSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "freeai-vercel-ai-sdk-example",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node chat.mjs" },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.0",
+    "ai": "^7.0.0",
+    "zod": "^4.1.8"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "FreeAI",
+  "description": "FreeAI is an OpenAI-compatible Chat Completions API for coding agents and applications. These guides cover authentication, model discovery, provider setup, streaming, tool calls and troubleshooting.",
+  "folders": ["docs"]
+}

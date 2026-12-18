@@ -1,0 +1,15 @@
+{
+  "provider": {
+    "freeai": {
+      "name": "FreeAI",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://www.freeai.com/api/v1",
+        "apiKey": "{env:FREEAI_API_KEY}"
+      },
+      "models": {
+        "auto/coding:free": { "name": "FreeAI Auto Coding" }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "providerProfiles": {
+    "currentApiConfigName": "FreeAI",
+    "apiConfigs": {
+      "FreeAI": {
+        "id": "freeai-coding",
+        "apiProvider": "openai",
+        "openAiBaseUrl": "https://www.freeai.com/api/v1",
+        "openAiModelId": "auto/coding:free",
+        "openAiStreamingEnabled": true
+      }
+    }
+  }
+}

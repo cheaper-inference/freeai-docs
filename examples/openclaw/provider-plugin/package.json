@@ -1,0 +1,12 @@
+{
+  "name": "@cheaper-inference/openclaw-freeai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FreeAI model provider for OpenClaw",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "providers": ["freeai"],
+    "compat": { "pluginApi": ">=2026.12.14", "minGatewayVersion": "2026.12.14" }
+  }
+}

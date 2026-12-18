@@ -1,0 +1,8 @@
+model_list:
+  - model_name: freeai
+    litellm_params:
+      model: openai/auto/coding:free
+      api_base: https://www.freeai.com/api/v1
+      api_key: os.environ/FREEAI_API_KEY
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

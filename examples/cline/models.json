@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "providers": {
+    "freeai": {
+      "provider": {
+        "name": "FreeAI",
+        "baseUrl": "https://www.freeai.com/api/v1",
+        "protocol": "openai-chat",
+        "client": "openai-compatible",
+        "defaultModelId": "auto/coding:free",
+        "capabilities": ["tools"]
+      },
+      "models": {
+        "auto/coding:free": { "name": "FreeAI Auto Coding" }
+      }
+    }
+  }
+}
