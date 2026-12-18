@@ -53,6 +53,7 @@ jobs:
           cp examples/openclaw/openclaw.json "$HOME/.openclaw/openclaw.json"
           FREEAI_API_KEY=example-only openclaw config validate
           export HOME="$(mktemp -d)"
-          openclaw plugins install ./examples/openclaw/provider-plugin
+          # Only in this empty, short-lived test profile, acknowledge the reviewed local source.
+          openclaw plugins install ./examples/openclaw/provider-plugin --force
           openclaw plugins info freeai
           openclaw config validate
