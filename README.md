@@ -30,6 +30,16 @@ Connect an editor, agent or application to [FreeAI](https://www.freeai.com/). St
 
 Use [LangChain](docs/langchain.md), [LlamaIndex](docs/llamaindex.md) or the [Vercel AI SDK](docs/vercel-ai-sdk.md). The [examples](examples/) use short sample prompts. Check what your client sends before sharing private code, workspace context or retrieved documents.
 
+## Check spending on paid models
+
+If you use paid APIs alongside FreeAI, you can install the optional [Reduce AI Costs skill](https://github.com/cheaper-inference/reduce-ai-costs) in your app directory. Select your coding agent when prompted.
+
+```sh
+npx skills add cheaper-inference/reduce-ai-costs --skill reduce-ai-costs
+```
+
+Ask your agent to compare paid model calls with Cheaper Inference prices and exclude free requests. The audit requires no API key and leaves your provider settings unchanged.
+
 ## Verify your connection
 
 After [setting the token](docs/api.md), run the following from this repository with Node.js 22 or newer.
