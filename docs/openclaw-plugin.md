@@ -2,7 +2,7 @@
 
 This local plugin adds FreeAI to the provider picker. It registers an API key sign-in method, includes Auto Coding for offline display, and reads the free model list from `https://www.freeai.com/api/v1/models` when you refresh.
 
-The plugin targets OpenClaw 2026.12.14 and later. Its registration and model filtering have offline tests. Installation and a live agent turn on a running Gateway still need verification. For a setup without plugin code, use the [OpenClaw JSON configuration](openclaw.md). Choose one setup per profile to avoid overlapping provider definitions.
+We verified installation, provider registration and configuration on OpenClaw 2026.12.14. Offline tests cover model filtering. A live agent turn on a running Gateway remains unverified. For a setup without plugin code, use the [OpenClaw JSON configuration](openclaw.md). Choose one setup per profile to avoid overlapping provider definitions.
 
 ## Install from a local checkout
 
@@ -14,7 +14,7 @@ openclaw plugins install ./examples/openclaw/provider-plugin
 openclaw plugins info freeai
 ```
 
-Review OpenClaw's installation prompts. If the plugin is disabled and allowed by your plugin policy, run `openclaw plugins enable freeai`. Restart the Gateway if prompted.
+Review OpenClaw's installation prompts. If OpenClaw requires explicit consent, verify the requested capability is `text-inference: freeai`. If you approve, repeat the install command with `--accept-capabilities`. Run `openclaw plugins info freeai` and look for `Status: enabled`. If the plugin is disabled and allowed by your plugin policy, run `openclaw plugins enable freeai`. Restart the Gateway if prompted.
 
 ## Connect and select a model
 
