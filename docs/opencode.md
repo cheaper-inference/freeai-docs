@@ -4,6 +4,8 @@ OpenCode can list FreeAI models in `/models` while keeping your existing provide
 
 ## Add FreeAI in OpenCode v2
 
+Run `opencode --version` first. OpenCode 2.6.4 supports [gateway discovery](https://opencode.ai/docs/providers/#gateway-model-discovery). On 2.2.5 the explicit Auto Coding entry works, but the client ignores discovery.
+
 Merge the `freeai` entry from [opencode.json](../examples/opencode/opencode.json) into `providers` in your project's `opencode.json` or your user config at `~/.config/opencode/opencode.json`. For a new file, use the whole example.
 
 ```json
@@ -28,9 +30,11 @@ Merge the `freeai` entry from [opencode.json](../examples/opencode/opencode.json
 }
 ```
 
-OpenCode uses the key to discover models at `GET https://www.freeai.com/api/v1/models`. The explicit entry keeps **FreeAI Auto Coding** in the configuration even if discovery is unavailable. If your version rejects `discovery`, remove just that line to use the explicit entry.
+On a discovery-capable release, OpenCode uses the key to discover models at `GET https://www.freeai.com/api/v1/models`. The explicit entry keeps **FreeAI Auto Coding** in the configuration even if discovery is unavailable. If your version rejects `discovery`, remove just that line to use the explicit entry.
 
 ## Check the connection
+
+Run `opencode models --standalone` from the project directory and look for `freeai/auto/coding:free`. If you also see `freeai/auto/chat:free` with only the template above, discovery is working.
 
 In a new session, open `/models` and select **FreeAI Auto Coding**. To test from the command line with the example config, run this from a checkout of this documentation repository.
 
