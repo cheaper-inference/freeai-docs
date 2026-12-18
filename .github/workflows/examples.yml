@@ -54,6 +54,6 @@ jobs:
           FREEAI_API_KEY=example-only openclaw config validate
           export HOME="$(mktemp -d)"
           # Only in this empty, short-lived test profile, acknowledge the reviewed local source.
-          openclaw plugins install ./examples/openclaw/provider-plugin --force
+          openclaw plugins install ./examples/openclaw/provider-plugin --force --accept-capabilities
           openclaw plugins info freeai
           openclaw config validate

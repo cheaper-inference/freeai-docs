@@ -2,6 +2,10 @@
 
 Use [FreeAI](https://www.freeai.com/) as an upstream provider and keep your clients pointed at OmniRoute. You need two credentials. The FreeAI token goes into OmniRoute. Your client uses a separate OmniRoute API key.
 
+## Upgrading with an existing connection
+
+If you already have a custom connection with the exact prefix `freeai`, move it to a unique prefix such as `freeai-local` before upgrading to a release that includes FreeAI. Update client model IDs, key group permissions and model overrides, then test access. Until the built-in connection is active, chat and management views can resolve the same prefix differently. Once active, the built-in provider owns `freeai`.
+
 ## Add the connection
 
 1. [Create a FreeAI token](api.md) and open **Dashboard → Providers** in [OmniRoute](https://github.com/cheaper-inference/OmniRoute/blob/main/docs/getting-started/QUICK-START.md).
