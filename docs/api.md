@@ -42,7 +42,7 @@ curl -sS --fail-with-body https://www.freeai.com/api/v1/models \
 | `auto/chat:free` | Short questions and fast replies | 128,000 tokens | $0 / $0 |
 | `auto/reasoning:free` | Questions that benefit from more reasoning | 128,000 tokens | $0 / $0 |
 
-All three routes are free and share an account-level request limit across tokens. Check [FreeAI](https://www.freeai.com/) for the current rate.
+All three routes are free. FreeAI has no per-minute or daily request limits.
 
 Each Auto ID selects a model at request time. Actual capacity and output limits depend on the selected model. The default output budget is 16,000 tokens, including reasoning. If specifying a budget, use only one of `max_tokens` and `max_completion_tokens`. Avoid tiny budgets on reasoning tasks.
 
@@ -94,7 +94,7 @@ Inspect `choices[0].message.tool_calls`. Validate the function name, arguments a
 | `model_not_free` | Refresh the model list or use `auto/coding:free`. |
 | `context_length_exceeded` or HTTP 413 | Trim message history, attachments or output budget. |
 | `unsupported_parameter` | Remove the flagged option. For tool selection, try `auto`. |
-| HTTP 429 | Slow down concurrent workers sharing the account. Honor `Retry-After` when present. |
+| HTTP 429 | Follow `Retry-After` when present. Otherwise, retry safe requests with bounded exponential backoff. |
 | `no_free_candidates` | Check the error reason. Simplify incompatible requests. For temporary capacity issues, retry with bounded backoff. |
 | HTTP 502 or 504 | Retry a safe request after a short delay. Check for already executed tool calls before replaying an agent turn. |
 
