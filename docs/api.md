@@ -42,11 +42,27 @@ curl -sS --fail-with-body https://www.freeai.com/api/v1/models \
 | `auto/chat:free` | Short questions and fast replies | 128,000 tokens | $0 / $0 |
 | `auto/reasoning:free` | Questions that benefit from more reasoning | 128,000 tokens | $0 / $0 |
 
-All three routes are free and share an account-level request limit across tokens. Check [FreeAI](https://www.freeai.com/) for the current rate.
+All three routes are free. See [Auto route capabilities](https://www.freeai.com/docs#auto-route-capabilities) and [current usage policies](https://www.freeai.com/docs#usage-and-privacy) on FreeAI.com.
 
 Each Auto ID selects a model at request time. Actual capacity and output limits depend on the selected model. The default output budget is 16,000 tokens, including reasoning. If specifying a budget, use only one of `max_tokens` and `max_completion_tokens`. Avoid tiny budgets on reasoning tasks.
 
 A client prefix such as `freeai/` or `openai/` selects a provider or adapter locally. Send the exact ID from `data[].id`, including the slash and `:free`, to FreeAI.
+
+## Request controls
+
+All Auto routes accept function tools. For `tool_choice`, use `auto` to let the model choose or `none` to disable tool calls. Use `required` or a named function only when a compatible model is available. Define the named function in `tools`. When the combination is unsupported, FreeAI can return an error.
+
+FreeAI forwards `temperature` and `top_p` to the serving model. Direct free routes omit `top_k`.
+
+For `auto/reasoning:free`, request an effort level with `reasoning_effort`. Start with `low`, `medium` or `high`. Direct routes also forward these fields inside the `reasoning` object.
+
+| Field | Value |
+| --- | --- |
+| `enabled` | `true` or `false` |
+| `effort` | Requested level of effort |
+| `max_tokens` | Positive integer within the total output budget |
+
+Use one control at a time. The serving model may ignore or reject unsupported settings. Choosing Auto Reasoning does not guarantee a particular model or reasoning behavior. See [the OpenAPI specification](https://www.freeai.com/openapi.json) for the request schema.
 
 ## Stream a response
 
